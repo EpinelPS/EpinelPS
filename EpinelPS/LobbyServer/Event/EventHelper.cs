@@ -12,6 +12,9 @@ public class EventHelper
 
     public static void AddEvents(User user, ref ResGetEventList response)
     {
+        if (ComebackEvent.GetJoinedEvent(user) is { } comeback)
+            response.EventList.Add(comeback.EventData);
+
         List<LobbyPrivateBannerRecord> lobbyPrivateBanners = GetLobbyPrivateBannerData(user);
         if (lobbyPrivateBanners.Count == 0)
         {
@@ -47,6 +50,9 @@ public class EventHelper
 
     public static void AddJoinedEvents(User user, ref ResGetJoinedEvent response)
     {
+        if (ComebackEvent.GetJoinedEvent(user) is { } comeback)
+            response.EventWithJoinData.Add(comeback);
+
         List<LobbyPrivateBannerRecord> lobbyPrivateBanners = GetLobbyPrivateBannerData(user);
         if (lobbyPrivateBanners.Count == 0)
         {
@@ -244,7 +250,7 @@ public class EventHelper
     {
         foreach (var eventData in eventDatas)
         {
-            // if (eventData.Id == 70115) continue;
+            if (eventData.Id == ComebackEvent.Id) continue; // Per-user, not a banner event.
             // Avoid adding duplicate events
             if (!response.EventList.Any(e => e.Id == eventData.Id))
             {
@@ -267,7 +273,7 @@ public class EventHelper
     {
         foreach (var eventData in eventDatas)
         {
-            if (eventData.Id == 70115) continue;
+            if (eventData.Id is 70115 or ComebackEvent.Id) continue;
             // Avoid adding duplicate events
             if (!response.EventWithJoinData.Any(e => e.EventData.Id == eventData.Id))
             {

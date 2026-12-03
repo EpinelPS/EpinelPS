@@ -1,3 +1,5 @@
+using EpinelPS.LobbyServer.Event;
+
 namespace EpinelPS.LobbyServer.Pass;
 
 [GameRequest("/pass/event/freereward/getactive")]
@@ -5,9 +7,7 @@ public class GetActiveFreeRewardData : LobbyMessage
 {
     protected override async Task HandleAsync()
     {
-        ReqGetActiveFreeRewardPassData req = await ReadData<ReqGetActiveFreeRewardPassData>();
-        ResGetActiveFreeRewardPassData response = new();
-
-        await WriteDataAsync(response);
+        await ReadData<ReqGetActiveFreeRewardPassData>();
+        await WriteDataAsync(ComebackEvent.GetFreeRewardPassData(GetUser(), DateTimeOffset.UtcNow));
     }
 }

@@ -155,6 +155,20 @@
       "save": "Save User",
       "saving": "Saving..."
     },
+    "comeback": {
+      "title": "Comeback Event",
+      "status": "Status",
+      "unavailable": "This event is not supported by the current static data",
+      "scheduled": "Scheduled",
+      "active": "Active",
+      "expired": "Expired",
+      "inactive": "Off",
+      "start": "Starts",
+      "end": "Ends",
+      "hint": "Applies only to this player for 14 days. Closing or reopening the event does not reset claimed rewards. The player should sign in to the game again.",
+      "enable": "Enable comeback event",
+      "disable": "Disable comeback event"
+    },
     "modify": {
       "title": "Modify User Info",
       "subtitle": "User Information",

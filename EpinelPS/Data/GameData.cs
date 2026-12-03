@@ -578,6 +578,12 @@ public class GameData
     public readonly Dictionary<int, SeasonPassRecord> SeasonPassTable = [];
     [LoadRecord("PassMissionTable.json", "Id")]
     public readonly Dictionary<int, PassMissionRecord> PassMissionTable = [];
+    [LoadRecord("FreeRewardPassManagerTable.json", "Id")]
+    public readonly Dictionary<int, FreeRewardPassManagerRecord_Raw> FreeRewardPassManagerTable = [];
+    [LoadRecord("FreeRewardPassTable.json", "Id")]
+    public readonly Dictionary<int, FreeRewardPassRecord_Raw> FreeRewardPassTable = [];
+    [LoadRecord("FreeRewardPassMissionTable.json", "Id")]
+    public readonly Dictionary<int, FreeRewardPassMissionRecord_Raw> FreeRewardPassMissionTable = [];
 
     // Event Mission Data Tables
     [LoadRecord("EventMissionListTable.json", "Id")]

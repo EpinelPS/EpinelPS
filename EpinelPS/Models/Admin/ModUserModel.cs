@@ -12,6 +12,7 @@ public class ModUserModel
     public bool sickpulls { get; set; }
     public bool IsBanned { get; set; }
     public ulong ID { get; set; }
+    public ComebackEventAdminStatus ComebackEvent { get; init; } = new(false, null, null);
     public List<CharacterGearModel> OverloadedGear { get; set; } = [];
     public Dictionary<string, Dictionary<int, double>> OverloadOptions { get; set; } = new();
 
@@ -36,6 +37,8 @@ public class ModUserModel
         return items;
     }
 }
+
+public sealed record ComebackEventAdminStatus(bool Available, DateTimeOffset? StartUtc, DateTimeOffset? EndUtc);
 
 public class ModUserCurrencyModel
 {
