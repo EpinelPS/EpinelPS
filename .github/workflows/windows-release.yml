@@ -9,10 +9,10 @@ on:
 permissions:
   contents: read
 
-# Do not interrupt an upload. The publish job also checks that its commit is
-# still the branch tip before it replaces the rolling package.
+# Set WINDOWS_RELEASE_BRANCH in repository Actions variables to assign the
+# stable windows-x64 release to another branch; otherwise use the default branch.
 concurrency:
-  group: epinelps-windows-${{ github.ref }}
+  group: epinelps-windows-${{ github.ref_name == (vars.WINDOWS_RELEASE_BRANCH || github.event.repository.default_branch) && 'canonical' || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -51,7 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          WINDOWS_RELEASE_BRANCH: ${{ vars.WINDOWS_RELEASE_BRANCH || github.event.repository.default_branch }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           function Invoke-Gh {
@@ -68,7 +68,7 @@ jobs:
           }
 
           $tag = 'windows-x64'
-          if ($branch -cne $env:DEFAULT_BRANCH) {
+          if ($branch -cne $env:WINDOWS_RELEASE_BRANCH) {
               $slug = ($branch.ToLowerInvariant() -replace '[^a-z0-9]+', '-').Trim('-')
               if ($slug.Length -gt 32) { $slug = $slug.Substring(0, 32).TrimEnd('-') }
               if (-not $slug) { $slug = 'branch' }
