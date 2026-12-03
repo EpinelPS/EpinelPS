@@ -1,14 +1,14 @@
 {
   "StaticDataMpk": {
-    "Url": "https://cloud.nikke-kr.com/prdenv/153-c76c7e8b0f/staticdata/data/qa-261119-10b-p1/580722/mpk/StaticData.pack",
-    "Version": "data/qa-261119-10b-p1/580722",
-    "Salt1": "4uKovt1mDUo7DwoZGMuG5Q24R5yKgm11gih0U/4Lswk=",
-    "Salt2": "qx5ewdNzGlTSD6CDAWy1DZX0kTgkFSPOAVP/IUP5vmo="
+    "Url": "https://cloud.nikke-kr.com/prdenv/154-c1495893d5/staticdata/data/qa-261203-12b/588579/mpk/StaticData.pack",
+    "Version": "data/qa-261203-12b/588579",
+    "Salt1": "oadvU4uwDAVDfMM1ESOHYBOEv3YGghVfq1n0vLRzZ10=",
+    "Salt2": "Mtsp0qSRzgPwSCZrPyBvvkXnUSEfo5MxZa1yXIfThVs="
   },
-  "ResourceBaseURL": "https://cloud.nikke-kr.com/prdenv/153-b264a06854/{Platform}",
+  "ResourceBaseURL": "https://cloud.nikke-kr.com/prdenv/154-b81bacd0d4/{Platform}",
   "GameMinVer": "100.0.1",
   "GameMaxVer": "160.0.2",
   "EnablePurchaseSimulation": true,
   "ArchiveUnlockAll": false,
-  "TargetVersion": "153.6.10"
+  "TargetVersion": "154.8.6"
 }

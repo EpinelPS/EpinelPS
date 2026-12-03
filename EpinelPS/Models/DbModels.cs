@@ -424,7 +424,7 @@ public class LostSectorData
     public string Json { get; set; } = "";
     public Dictionary<string, NetLostSectorFieldObject> Objects { get; set; } = [];
     public Dictionary<string, int> ClearedStages { get; set; } = [];
-    public List<NetLostSectorTeamPosition> TeamPositions { get; set; } = [];
+    public List<NetUserTeamData> TeamPositions { get; set; } = [];
     public int ObtainedRewards { get; set; } = 0;
     public bool ReceivedFinalReward { get; set; }
     public bool CompletedPerfectly { get; set; }
@@ -590,16 +590,16 @@ public class GuildData
 {
     public int? guildId { get; set; }
     public long? LeaveAt { get; set; }
-       
+
 }
 
 public class StellarBladeDatas
 {
-    public List< StellarBladeCurrency> Currency { get; set; } = [] ;
+    public List<StellarBladeCurrency> Currency { get; set; } = [];
     public StellarBladeCharacterData CharacterData { get; set; } = new();
-    public List<StellarBladeMissionData> MissionData { get; set; } =[];
-    public List<StellarBladeMissionData> DailyMissionData { get; set; } =[];
-    public List<StellarBladeMissionData> DailyPointMissionData { get; set; } = [];    
+    public List<StellarBladeMissionData> MissionData { get; set; } = [];
+    public List<StellarBladeMissionData> DailyMissionData { get; set; } = [];
+    public List<StellarBladeMissionData> DailyPointMissionData { get; set; } = [];
     public Dictionary<int, StatisticsData> StatisticsData { get; set; } = [];
     public Dictionary<int, SBStageDatas> BestStageDatas { get; set; } = [];
     public List<int> TutorialList { get; set; } = [];
@@ -655,7 +655,7 @@ public class SBStageDatas
 
 public class TtsDatas
 {
-    public Dictionary<MiniGameTtsDifficulty,Dictionary<int, MiniGameTtsBadgeData>> BadgeData { get; set; } = [];
+    public Dictionary<MiniGameTtsDifficulty, Dictionary<int, MiniGameTtsBadgeData>> BadgeData { get; set; } = [];
     public Dictionary<int, MiniGameTtsMissionData> MissionData { get; set; } = [];
     public List<MiniGameTtsScoreData> ScoreData { get; set; } = [];
     public List<MiniGameTtsSongPlayCount> SongPlayCount { get; set; } = [];
@@ -749,7 +749,7 @@ public class SongRankKey
 {
     public int SongId { get; set; }
     public MiniGameTtsRankingType RankType { get; set; }   // Server, Friend, Guild
-    
+
 }
 
 
@@ -800,8 +800,8 @@ public class ArcadeSortOutData
 {
     public List<BoxSortOutCount> AccumulatedBoxSortOutCounts { get; set; } = [];
     public int HighScore { get; set; } = 0;
-    public List<int> MissionRewarded { get; set;  } = [];
-    public int TotalAccumulatedScore { get; set; } = 0;    
+    public List<int> MissionRewarded { get; set; } = [];
+    public int TotalAccumulatedScore { get; set; } = 0;
 }
 
 public class BoxSortOutCount
@@ -842,7 +842,7 @@ public class DragonDungeonRunData
     public int TotalGold { get; set; } = 0;
     public int Point { get; set; } = 0;
     public int TotalSkillCount { get; set; } = 0;
-    public int Distance { get; set; } = 0;    
+    public int Distance { get; set; } = 0;
     public List<int> Characters { get; set; } = [];
     public int LastPlayCharacter { get; set; } = 0;
     public List<int> NewCharacters { get; set; } = [];
@@ -863,7 +863,7 @@ public class DragonDungeonRunMissionProgress
     public int Progress { get; set; }
 }
 public class DDRStatisticsData
-{    
+{
     public int Score { get; set; } = 0;
     public int PlayCount { get; set; } = 0;
     public int CumulativeDistance { get; set; } = 0;
@@ -896,7 +896,7 @@ public class RebuildEdenMissionData
 }
 public class SongRankData
 {
-    
+
     public long UserId { get; set; }               // 用户ID（新增）
     public int SongId { get; set; }
     public MiniGameTtsRankingType RankType { get; set; }
@@ -907,7 +907,7 @@ public class SongRankData
 }
 
 public class MiniGameTtsTotalRankRecord
-{    
+{
     public long UserId { get; set; }
     public long Score { get; set; }
     public MiniGameTtsRankingType RankType { get; set; }
@@ -946,7 +946,7 @@ public class BubbleMarchData
     public List<int> ClearedStageIdList { get; set; } = [];
     public List<int> ClearedTutorialIdList { get; set; } = [];
     public bool LevelHideOptionActive { get; set; } = false;
-    public Dictionary<int,int> UpgradeCurrency { get; set; } = [];
+    public Dictionary<int, int> UpgradeCurrency { get; set; } = [];
     public Dictionary<int, float> WaveProgress { get; set; } = [];
 
 }
@@ -969,7 +969,7 @@ public class IsLandBreakerData
     public Dictionary<int, MiniGameIslandBreakerCharacterStatistics> CharacterStatistics { get; set; } = [];
     public Dictionary<int, MiniGameIslandBreakerCurrency> Currencies { get; set; } = [];
     public List<int> Buffs { get; set; } = [];
-    public Dictionary<int,MiniGameIslandBreakerMission> Missions { get; set; } = [];
+    public Dictionary<int, MiniGameIslandBreakerMission> Missions { get; set; } = [];
     public Dictionary<int, MiniGameIslandBreakerAlbum> Album { get; set; } = [];
     public List<int> SeenImageIds { get; set; } = [];
     public List<int> SeenCharacterIds { get; set; } = [];
@@ -1017,7 +1017,7 @@ public class IsLandBreakerData
 
         if (this.Currencies != null)
         {
-            net.Currencies.AddRange( this.Currencies.Values.Select(c => new NetMiniGameIslandBreakerCurrency
+            net.Currencies.AddRange(this.Currencies.Values.Select(c => new NetMiniGameIslandBreakerCurrency
             {
                 CurrencyId = c.CurrencyId,
                 CurrentAmount = c.CurrentAmount,
@@ -1029,12 +1029,12 @@ public class IsLandBreakerData
 
         if (this.Buffs != null)
         {
-            net.Buffs.AddRange( this.Buffs.ToList());
+            net.Buffs.AddRange(this.Buffs.ToList());
         }
 
         if (this.Missions != null)
         {
-            net.Missions.AddRange( this.Missions.Select(m => new NetMiniGameIslandBreakerMission
+            net.Missions.AddRange(this.Missions.Select(m => new NetMiniGameIslandBreakerMission
             {
                 MissionId = m.Key,
                 Progress = m.Value.Progress,
@@ -1044,7 +1044,7 @@ public class IsLandBreakerData
 
         if (this.Album != null)
         {
-            net.Album.AddRange( this.Album.Values.Select(a => new NetMiniGameIslandBreakerAlbum
+            net.Album.AddRange(this.Album.Values.Select(a => new NetMiniGameIslandBreakerAlbum
             {
                 ImageId = a.ImageId,
                 Unlocked = a.Unlocked
@@ -1053,12 +1053,12 @@ public class IsLandBreakerData
 
         if (this.SeenImageIds != null)
         {
-            net.SeenImageIds.AddRange( this.SeenImageIds.ToList());
+            net.SeenImageIds.AddRange(this.SeenImageIds.ToList());
         }
 
         if (this.SeenCharacterIds != null)
         {
-            net.SeenCharacterIds.AddRange( this.SeenCharacterIds.ToList());
+            net.SeenCharacterIds.AddRange(this.SeenCharacterIds.ToList());
         }
 
         return net;
@@ -1098,8 +1098,8 @@ public class MiniGameIslandBreakerHighScore
 
 public class MiniGameIslandBreakerCharacterStatistics
 {
-    public int CharacterId { get; set; } 
-    public long CumulativeScore { get; set; } 
+    public int CharacterId { get; set; }
+    public long CumulativeScore { get; set; }
     public int PlayCount { get; set; }
 
     public NetMiniGameIslandBreakerCharacterStatistics ToNet()
@@ -1115,9 +1115,9 @@ public class MiniGameIslandBreakerCharacterStatistics
 
 public class MiniGameIslandBreakerCurrency
 {
-    public int CurrencyId { get; set; } 
+    public int CurrencyId { get; set; }
     public long CurrentAmount { get; set; }
-    public long Granted { get; set; } 
+    public long Granted { get; set; }
     public long CumulativeAcquired { get; set; }
     public long MaxLimit { get; set; }
 
@@ -1140,7 +1140,7 @@ public class MiniGameIslandBreakerMission
     public long Progress { get; set; }
     public bool Rewarded { get; set; }
 
-    public  NetMiniGameIslandBreakerMission ToNet()
+    public NetMiniGameIslandBreakerMission ToNet()
     {
         return new NetMiniGameIslandBreakerMission
         {
@@ -1153,10 +1153,10 @@ public class MiniGameIslandBreakerMission
 
 public class MiniGameIslandBreakerAlbum
 {
-    public int ImageId { get; set; } 
+    public int ImageId { get; set; }
     public bool Unlocked { get; set; }
 
-    public  NetMiniGameIslandBreakerAlbum ToNet()
+    public NetMiniGameIslandBreakerAlbum ToNet()
     {
         return new NetMiniGameIslandBreakerAlbum
         {

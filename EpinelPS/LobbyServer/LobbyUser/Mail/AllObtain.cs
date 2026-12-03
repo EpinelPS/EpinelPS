@@ -23,7 +23,7 @@ public class AllObtain : LobbyMessage
             NetUserMailData? maildata = user.MailDatas[key];
 
             maildata.State = 2;
-            response.SucceedMails.Add(new EpinelPS.Mail() { Msn = key,Type = maildata.Type});
+            response.SucceedMails.Add(new global::Mail { Msn = key, Type = maildata.Type });
 
             if (maildata.HasReward)
             {
@@ -39,7 +39,7 @@ public class AllObtain : LobbyMessage
         }
 
         response.Reward = ret;
-        
+
         // TODO
         JsonDb.Save();
         await WriteDataAsync(response);

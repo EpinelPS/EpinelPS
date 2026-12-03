@@ -6,7 +6,7 @@ using Google.Protobuf.Collections;
 using Google.Protobuf.WellKnownTypes;
 using log4net;
 using Newtonsoft.Json;
-using static EpinelPS.ResGetEventMissionClearList.Types;
+using static ResGetEventMissionClearList.Types;
 
 namespace EpinelPS.LobbyServer.Event.Mission;
 
