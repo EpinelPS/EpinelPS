@@ -18,6 +18,33 @@ internal static class ComebackEvent
             return user.ComebackEventStartUtc;
     }
 
+    internal static bool SetEnabled(User user, bool enabled)
+    {
+        lock (user)
+        {
+            if (enabled && !IsAvailable)
+                return false;
+
+            var now = DateTimeOffset.UtcNow;
+            var previousStart = user.ComebackEventStartUtc;
+            if (enabled ? previousStart is { } start && start.AddDays(DurationDays) > now : previousStart is null)
+                return true;
+
+            // Keep claimed rewards when stopping or starting another window.
+            user.ComebackEventStartUtc = enabled ? now : null;
+            try
+            {
+                JsonDb.Save();
+            }
+            catch
+            {
+                user.ComebackEventStartUtc = previousStart;
+                throw;
+            }
+            return true;
+        }
+    }
+
     private static (DateTimeOffset Start, DateTimeOffset End)? GetWindow(User user, DateTimeOffset now)
     {
         if (!IsAvailable || GetStartUtc(user) is not { } start)

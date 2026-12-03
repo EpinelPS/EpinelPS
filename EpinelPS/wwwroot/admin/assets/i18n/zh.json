@@ -155,6 +155,20 @@
       "save": "保存用户",
       "saving": "保存中..."
     },
+    "comeback": {
+      "title": "回归活动",
+      "status": "状态",
+      "unavailable": "当前静态数据不支持此活动",
+      "scheduled": "尚未开始",
+      "active": "已开启",
+      "expired": "已到期",
+      "inactive": "未开启",
+      "start": "开始时间",
+      "end": "结束时间",
+      "hint": "仅对该玩家生效，开启后持续 14 天。关闭或重新开启不会清除已领取记录。玩家需重新登录游戏刷新。",
+      "enable": "开启回归活动",
+      "disable": "关闭回归活动"
+    },
     "modify": {
       "title": "修改用户信息",
       "subtitle": "用户信息",

@@ -2,6 +2,15 @@
 
 @{
     ViewData["Title"] = "修改用户";
+    var comeback = Model.ComebackEvent;
+    var now = DateTimeOffset.UtcNow;
+    bool scheduled = comeback.StartUtc > now;
+    bool active = !scheduled && comeback.EndUtc > now;
+    var (statusKey, statusText) = !comeback.Available ? ("unavailable", "当前静态数据不支持此活动")
+        : scheduled ? ("scheduled", "尚未开始")
+        : active ? ("active", "已开启")
+        : comeback.StartUtc.HasValue ? ("expired", "已到期")
+        : ("inactive", "未开启");
 }
 
 <div class="adminui-dashboard">
@@ -71,6 +80,38 @@
                     </form>
                 </div>
             </div>
+
+            <section class="card mt-3" id="comeback-event" aria-labelledby="comeback-title">
+                <div class="card-header">
+                    <h3 class="mb-0" id="comeback-title" data-i18n="users.comeback.title">回归活动</h3>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">
+                        <span data-i18n="users.comeback.status">状态</span>：
+                        <strong data-i18n="@($"users.comeback.{statusKey}")">@statusText</strong>
+                    </p>
+                    @if (comeback.StartUtc is { } start && comeback.EndUtc is { } end)
+                    {
+                        <dl class="mb-2">
+                            <dt data-i18n="users.comeback.start">开始时间</dt>
+                            <dd><time datetime="@start.ToString("O")">@start.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss zzz")</time></dd>
+                            <dt data-i18n="users.comeback.end">结束时间</dt>
+                            <dd><time datetime="@end.ToString("O")">@end.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss zzz")</time></dd>
+                        </dl>
+                    }
+                    <p class="text-muted" data-i18n="users.comeback.hint">仅对该玩家生效，开启后持续 14 天。关闭或重新开启不会清除已领取记录。玩家需重新登录游戏刷新。</p>
+                    <form asp-action="SetComebackEvent" asp-route-id="@Model.ID" method="post" asp-antiforgery="true" class="d-flex flex-wrap gap-2">
+                        @if (comeback.Available && !active && !scheduled)
+                        {
+                            <button type="submit" name="enabled" value="true" class="btn btn-primary" data-i18n="users.comeback.enable">开启回归活动</button>
+                        }
+                        @if (comeback.StartUtc.HasValue)
+                        {
+                            <button type="submit" name="enabled" value="false" class="btn btn-outline-warning" data-i18n="users.comeback.disable">关闭回归活动</button>
+                        }
+                    </form>
+                </div>
+            </section>
         </div>
 
         <div class="col-md-6">

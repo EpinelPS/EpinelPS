@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Text;
 using EpinelPS.Data;
+using EpinelPS.LobbyServer.Event;
 using EpinelPS.Services;
 
 namespace EpinelPS.Controllers.AdminPanel;
@@ -227,6 +228,7 @@ public class UsersController(ILogger<UsersController> logger, GameContext dbCont
                 sickpulls = user.sickpulls,
                 Username = sdkUser.Email ?? "Unknown username",
                 ID = user.ID,
+                ComebackEvent = GetComebackEventStatus(user),
                 OverloadedGear = OverloadedGear.Count > 0 ? OverloadedGear : [],
                 OverloadOptions = _overloadOptions
             }
@@ -332,8 +334,31 @@ public class UsersController(ILogger<UsersController> logger, GameContext dbCont
             Nickname = gameUser.Nickname,
             sickpulls = user.sickpulls,
             Username = sdkUser.Email,
-            ID = user.ID
+            ID = user.ID,
+            ComebackEvent = GetComebackEventStatus(user)
         });
+    }
+
+    [HttpPost("Modify/{id}/Comeback")]
+    [ValidateAntiForgeryToken]
+    public IActionResult SetComebackEvent([FromRoute] ulong id, [FromForm] bool? enabled)
+    {
+        if (!AdminController.CheckAuth(HttpContext)) return Redirect("/admin/");
+        if (!ModelState.IsValid || !enabled.HasValue) return BadRequest();
+
+        User? user = JsonDb.GetUser(id);
+        if (user == null) return NotFound();
+
+        if (!ComebackEvent.SetEnabled(user, enabled.Value))
+            return Conflict("The current static data does not support comeback event 90007.");
+
+        return RedirectToAction(nameof(Modify), controllerName: null, routeValues: new { id }, fragment: "comeback-event");
+    }
+
+    private static ComebackEventAdminStatus GetComebackEventStatus(User user)
+    {
+        var start = ComebackEvent.GetStartUtc(user);
+        return new(ComebackEvent.IsAvailable, start, start?.AddDays(ComebackEvent.DurationDays));
     }
 
     [Route("Currency/{id}")]
