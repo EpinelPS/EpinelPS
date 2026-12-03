@@ -13,6 +13,13 @@ public class EventLoginReceiveAll : LobbyMessage
         ReqObtainAllLoginEventReward req = await ReadData<ReqObtainAllLoginEventReward>();
         User user = GetUser();
 
+        if (req.EventId == ComebackEvent.Id)
+        {
+            var claim = ComebackEvent.Claim(user);
+            await WriteDataAsync(new ResObtainAllLoginEventReward { Reward = claim.Reward, Day = claim.LastDay });
+            return;
+        }
+
         ResObtainAllLoginEventReward response = new();
 
         if (!user.LoginEventInfo.TryGetValue(req.EventId, out var loginEventData))

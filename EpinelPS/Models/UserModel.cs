@@ -144,6 +144,10 @@ public class User
     // Event data
     public Dictionary<int, EventData> EventInfo { get; set; } = [];
     public Dictionary<int, LoginEventData> LoginEventInfo { get; set; } = [];
+
+    // An explicitly enabled comeback event for this user. Null leaves it disabled.
+    public DateTimeOffset? ComebackEventStartUtc { get; set; }
+    public bool ShouldSerializeComebackEventStartUtc() => ComebackEventStartUtc.HasValue;
     public Dictionary<int, EventMissionData> EventMissionInfo { get; set; } = []; // key: eventId
     public Dictionary<int, EventShopBuyCountData> EventShopBuyCountInfo { get; set; } = []; // key: eventId
 

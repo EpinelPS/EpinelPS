@@ -11,6 +11,12 @@ public class EventLoginGet : LobbyMessage
         ReqLoginEventData req = await ReadData<ReqLoginEventData>();
         User user = GetUser();
         int evId = req.EventId;
+        if (evId == ComebackEvent.Id)
+        {
+            await WriteDataAsync(ComebackEvent.GetLoginData(user));
+            return;
+        }
+
         ResLoginEventData response = new()
         {
             EndDate = DateTime.Now.AddDays(13).Ticks,
