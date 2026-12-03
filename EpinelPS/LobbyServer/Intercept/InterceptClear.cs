@@ -26,8 +26,11 @@ public class ClearInterceptData : LobbyMessage
             InterceptId = req.InterceptId,
             TicketCount = user.ResetableData.InterceptionTickets,
             MaxTicketCount = JsonDb.Instance.MaxInterceptionCount,
-            NormalReward = sRes.NormalReward,
-            BonusReward = sRes.BonusReward
+            Reward = new NetInterceptSingleBattleReward
+            {
+                Reward = sRes.NormalReward,
+                BonusReward = sRes.BonusReward
+            }
         };
 
         user.AddTrigger(Data.Trigger.InterceptClear, 1);

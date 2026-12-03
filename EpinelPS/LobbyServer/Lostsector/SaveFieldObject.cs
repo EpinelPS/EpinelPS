@@ -15,10 +15,10 @@ public class SaveFieldObject : LobbyMessage
         else
             user.LostSectorData[req.SectorId].Objects.Add(req.Object.PositionId, req.Object);
 
-        if (req.Object.TeamPosition.Count != 0)
+        if (req.Object.PositionId.Length != 0)
         {
             user.LostSectorData[req.SectorId].TeamPositions.Clear();
-            user.LostSectorData[req.SectorId].TeamPositions.AddRange(req.Object.TeamPosition);
+
         }
 
         await WriteDataAsync(response);
