@@ -246,19 +246,31 @@ public static class EventShopHelper
 
             shop.ShopTid = tableShop.Id;
             shop.ShopCategory = (int)tableShop.ShopCategory;
-            GameData.Instance.ContentsShopProductTable.Values
-                .Where(csp => csp.BundleId == tableShop.BundleId).ToList().ForEach(csp =>
+            foreach (var product in GameData.Instance.ContentsShopProductTable.Values
+                         .Where(product => product.BundleId == tableShop.BundleId)
+                         .OrderBy(product => product.ProductOrder))
+            {
+                shop.List.Add(new NetShopProductInfoData
                 {
-                    var buyCount = userBuyCounts.FirstOrDefault(x => x.ProductTid == csp.Id)?.BuyCount ?? 0;
-                    shop.List.Add(new NetShopProductInfoData
-                    {
-                        Order = csp.ProductOrder,
-                        ProductId = csp.Id,
-                        BuyLimitCount = csp.BuyLimitCount,
-                        BuyCount = buyCount,
-                        // Discount = csp.DiscountProbId,
-                    });
+                    Order = product.ProductOrder,
+                    ProductId = product.Id,
+                    BuyLimitCount = product.BuyLimitCount,
+                    BuyCount = userBuyCounts.FirstOrDefault(x => x.ProductTid == product.Id)?.BuyCount ?? 0,
+                    // The client builds product tiles from the response, not just the static product ID.
+                    GoodsType = (int)product.GoodsType,
+                    GoodsId = product.GoodsId,
+                    GoodsValue = product.GoodsValue,
+                    PriceType = (int)product.PriceType,
+                    PriceId = product.PriceId,
+                    PriceValue = product.PriceValue,
+                    DiscountedPrice = product.PriceValue,
+                    IsLimit = product.IsLimit,
+                    BundleId = product.BundleId,
+                    ProductProb = product.ProductProb,
+                    DiscountProbId = product.DiscountProbId,
+                    AddMark = (int)product.AddMark,
                 });
+            }
 
             return shop;
         }
