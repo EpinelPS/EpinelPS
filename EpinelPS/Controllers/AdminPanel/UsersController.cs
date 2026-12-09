@@ -235,6 +235,7 @@ public class UsersController(ILogger<UsersController> logger, GameContext dbCont
 
     [Route("ModifyGear/{id}"), ActionName("ModifyGear")]
     [HttpPost]
+    [RequestFormLimits(ValueCountLimit = 4096)]
     public IActionResult ModifyGear(
     ulong id,
     [FromForm] string submitType,

@@ -484,5 +484,100 @@
                 localStorage.setItem('scrollPosition', window.scrollY);
             });
         });
-    });
+        // --- Optimize overload gear form submission ---
+        const gearForm = document.getElementById('mainForm');
+
+        if (gearForm) {
+        const gearFieldSelector = '[name^="GearUpdates["]';
+
+        // Extract GearIsn from a form field name.
+        // Example: GearUpdates[12345].Level -> 12345
+        function getGearId(fieldName) {
+            const match = /^GearUpdates\[([^\]]+)\]\./.exec(fieldName);
+            return match ? match[1] : null;
+        }
+
+        // Restore all gear fields before each submission.
+        // This also prevents fields remaining disabled after a failed request.
+        function restoreGearFields() {
+            gearForm.querySelectorAll(gearFieldSelector).forEach(field => {
+                field.disabled = false;
+            });
+        }
+
+        // Restore controls when navigating back to this page.
+        window.addEventListener('pageshow', restoreGearFields);
+
+        gearForm.addEventListener('submit', function(event) {
+            const submitter = event.submitter;
+
+            if (!submitter || submitter.name !== 'submitType') {
+                return;
+            }
+
+            // Always start with all gear fields enabled.
+            restoreGearFields();
+
+            const submitType = submitter.value;
+
+            // Save All intentionally submits all gear data.
+            if (submitType === 'saveAll') {
+                return;
+            }
+
+            const allowedGearIds = new Set();
+
+            // Case 1: Update a single gear.
+            if (submitType.startsWith('updateGear_')) {
+                const gearId = submitType.substring('updateGear_'.length);
+
+                if (gearId) {
+                    allowedGearIds.add(gearId);
+                }
+            }
+
+            // Case 2: Save all gears belonging to one character.
+            else if (submitType.startsWith('saveCharacter_')) {
+                const characterId = submitType.substring(
+                    'saveCharacter_'.length
+                );
+
+                gearForm.querySelectorAll(
+                    'input[name$=".CharacterId"]'
+                ).forEach(field => {
+                    const match = /^GearUpdates\[([^\]]+)\]\.CharacterId$/
+                        .exec(field.name);
+
+                    if (match && field.value === characterId) {
+                        allowedGearIds.add(match[1]);
+                    }
+                });
+            }
+
+            // Unknown action or no matching gear:
+            // Keep the original full form enabled as a safe fallback.
+            if (allowedGearIds.size === 0) {
+                console.warn(
+                    '[ModifyGear] No matching gear found. ' +
+                    'Submitting the original full form.'
+                );
+                return;
+            }
+
+        // Disable all gear fields except those belonging
+        // to the selected gear or character.
+            gearForm.querySelectorAll(gearFieldSelector).forEach(field => {
+                const gearId = getGearId(field.name);
+
+                if (gearId && !allowedGearIds.has(gearId)) {
+                    field.disabled = true;
+                }
+            });
+        });
+    }
+
+});
+
+
+
 </script>
